@@ -39,10 +39,10 @@ A significantly modified port of [Cameron DaCamara's `fredbuf`](https://github.c
 - **Viewport-Optimized Querying**: To maintain FPS on massive files, the editor does *not* highlight the entire document at once. It restricts the **Tree-sitter** query cursor strictly to the visible viewport plus a small line reserve, making rendering virtually instantaneous.
 - **Incremental Updates**: When you type, **Tree-sitter** only re-parses the specific affected region of the AST. The editor seamlessly feeds these byte-level edits directly to the parser without copying the entire text buffer.
 - **Custom Predicate Evaluation & Caching**: The core C-library of **Tree-sitter** exposes predicates but doesn't evaluate them. **ImNotepad** implements a basic mechanism for evaluating predicates like `#eq?`, `#not-eq?` and `#any-of?`, that utilizes caching, ensuring fast and accurate filtering of syntactic elements.
-- **Zero-Recompile Extensibility**: Add support for any new programming language simply by dropping the compiled grammar binary and its `.scm` query files into the `resources/grammars/` and `_modules/queries/` directories. No editor recompilation is required. **NOTE**: `.scm` query files
+- **Zero-Recompile Extensibility**: Add support for any new programming language simply by dropping the compiled grammar binary and its `.scm` query files into the `resources/grammars/` and `_modules/queries/` directories. No editor recompilation is required. **NOTE**: Most '.scm' query files, as they appear in editors like **Neovim**, **Helix** or **Zed**, will not work as-is - they require manual editing (see the example for C++ at '/resources/queries/cpp/highlights.scm'). But 
 ### Important notes:
 - Support for `#match?` and `#set!` is not provided in this implementation.
-- Although the capture names correspond to the standardized **Tree-sitter** captures used in **Neovim**, using **Neovim**’s `.scm` query files directly may lead to unsatisfactory results.
+- Although the capture names correspond to the standardized **Tree-sitter** captures used in **Neovim**, using **Neovim**’s `.scm` query files directly may lead to unsatisfactory results. In rare cases, success is possible (for example, '/resources/queries/daslang/highlights.scm' for [Daslang](https://github.com/GaijinEntertainment/daScript/tree/master/tree-sitter-daslang)).
 
 # Color schemes for syntax highlighting
 **ImNotepad implements** a syntax highlighting system based on mapping scopes to colors.
